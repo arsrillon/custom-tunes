@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "custom-tunes",
+	"version": "${version}",
+	"name": "Custom Tunes",
+	"description": "A client-side folder-based multi-format music player.",
+	"authors": [
+		"marblock"
+	],
+	"contact": {
+		"sources": "https://github.com/arsrillon/custom-tunes"
+	},
+	"license": "MIT",
+	"icon": "assets/custom-tunes/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"net.marblock.customtunes.CustomTunes"
+		]
+	},
+	"mixins": [
+		"custom-tunes.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
