@@ -33,6 +33,8 @@
   "ui.custom-tunes.mute_vanilla_off": "Фон: вкл.",
   "ui.custom-tunes.independent_volume_on": "Громк.: своя",
   "ui.custom-tunes.independent_volume_off": "Громк.: общая",
+  "ui.custom-tunes.pause_on_disconnect_on": "Выход: пауза",
+  "ui.custom-tunes.pause_on_disconnect_off": "Выход: играть",
   "ui.custom-tunes.volume": "Громкость: %s%%",
   "ui.custom-tunes.timeline": "%s / %s",
   "hud.custom-tunes.playing": "Играет",

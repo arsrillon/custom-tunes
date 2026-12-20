@@ -3,6 +3,7 @@ package net.marblock.customtunes;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
 import net.marblock.customtunes.command.MusicCommands;
@@ -10,6 +11,7 @@ import net.marblock.customtunes.config.ConfigManager;
 import net.marblock.customtunes.hud.NowPlayingHud;
 import net.marblock.customtunes.input.MusicKeybindings;
 import net.marblock.customtunes.library.TrackLibrary;
+import net.marblock.customtunes.playback.AudioPlayerEngine;
 import net.marblock.customtunes.playback.PlaybackController;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -36,6 +38,11 @@ public final class CustomTunes implements ClientModInitializer {
 		MusicKeybindings.register();
 		MusicCommands.register();
 		NowPlayingHud.register();
+		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
+			if (CONFIG.pauseOnDisconnect && PLAYER.state() == AudioPlayerEngine.State.PLAYING) {
+				PLAYER.pause();
+			}
+		});
 		ClientLifecycleEvents.CLIENT_STOPPING.register(client -> {
 			PLAYER.close();
 			CONFIG.save();
