@@ -19,6 +19,7 @@ public final class ConfigManager {
 	public String lastFolder = "";
 	public boolean muteVanillaMusic = true;
 	public boolean independentVolume;
+	public boolean pauseOnDisconnect = true;
 
 	private Path configFile() {
 		return FabricLoader.getInstance().getConfigDir().resolve(CustomTunes.MOD_ID + ".json");
@@ -40,6 +41,7 @@ public final class ConfigManager {
 				lastFolder = loaded.lastFolder == null ? "" : loaded.lastFolder;
 				muteVanillaMusic = loaded.muteVanillaMusic;
 				independentVolume = loaded.independentVolume;
+				pauseOnDisconnect = loaded.pauseOnDisconnect;
 			}
 		} catch (RuntimeException | IOException exception) {
 			CustomTunes.LOGGER.error("Could not load configuration from {}", path, exception);

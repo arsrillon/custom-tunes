@@ -33,6 +33,8 @@
   "ui.custom-tunes.mute_vanilla_off": "Vanilla: Sound",
   "ui.custom-tunes.independent_volume_on": "Volume: Mod",
   "ui.custom-tunes.independent_volume_off": "Volume: Game",
+  "ui.custom-tunes.pause_on_disconnect_on": "Disconnect: Pause",
+  "ui.custom-tunes.pause_on_disconnect_off": "Disconnect: Play",
   "ui.custom-tunes.volume": "Volume: %s%%",
   "ui.custom-tunes.timeline": "%s / %s",
   "hud.custom-tunes.playing": "Playing",

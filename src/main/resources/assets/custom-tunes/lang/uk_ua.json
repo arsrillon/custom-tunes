@@ -33,6 +33,8 @@
   "ui.custom-tunes.mute_vanilla_off": "Фон: увімкн.",
   "ui.custom-tunes.independent_volume_on": "Гучн.: окремо",
   "ui.custom-tunes.independent_volume_off": "Гучн.: спільна",
+  "ui.custom-tunes.pause_on_disconnect_on": "Вихід: пауза",
+  "ui.custom-tunes.pause_on_disconnect_off": "Вихід: грати",
   "ui.custom-tunes.volume": "Гучність: %s%%",
   "ui.custom-tunes.timeline": "%s / %s",
   "hud.custom-tunes.playing": "Грає",

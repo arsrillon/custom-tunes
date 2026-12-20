@@ -33,6 +33,8 @@
   "ui.custom-tunes.mute_vanilla_off": "Tło: dźwięk",
   "ui.custom-tunes.independent_volume_on": "Własna głośn.",
   "ui.custom-tunes.independent_volume_off": "Wspólna głośn.",
+  "ui.custom-tunes.pause_on_disconnect_on": "Wyjście: pauza",
+  "ui.custom-tunes.pause_on_disconnect_off": "Wyjście: graj",
   "ui.custom-tunes.volume": "Głośność: %s%%",
   "ui.custom-tunes.timeline": "%s / %s",
   "hud.custom-tunes.playing": "Odtwarzanie",

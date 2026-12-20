@@ -25,6 +25,7 @@ public final class MusicPlayerScreen extends Screen {
 	private Button repeatButton;
 	private Button muteButton;
 	private Button independentVolumeButton;
+	private Button pauseOnDisconnectButton;
 	private ValueSlider volumeSlider;
 	private ValueSlider seekSlider;
 	private int folderScroll;
@@ -79,6 +80,12 @@ public final class MusicPlayerScreen extends Screen {
 			player.toggleIndependentVolume();
 			button.setMessage(independentVolumeLabel());
 		};
+		Consumer<Button> pauseOnDisconnectAction = button -> {
+			ConfigManager config = player.config();
+			config.pauseOnDisconnect = !config.pauseOnDisconnect;
+			config.save();
+			button.setMessage(pauseOnDisconnectLabel());
+		};
 		if (compactControls) {
 			int firstRowWidth = width - 36 - gap * 3;
 			int firstButtonWidth = firstRowWidth / 4;
@@ -96,8 +103,8 @@ public final class MusicPlayerScreen extends Screen {
 			shuffleButton = addControlButton(shuffleLabel(), shuffleAction, buttonX, firstRowY,
 					width - 18 - buttonX);
 
-			int secondRowWidth = width - 36 - gap * 2;
-			int secondButtonWidth = secondRowWidth / 3;
+			int secondRowWidth = width - 36 - gap * 3;
+			int secondButtonWidth = secondRowWidth / 4;
 			buttonX = 18;
 			int secondRowY = height - 69;
 			repeatButton = addControlButton(repeatLabel(), repeatAction, buttonX, secondRowY, secondButtonWidth);
@@ -105,10 +112,13 @@ public final class MusicPlayerScreen extends Screen {
 			muteButton = addControlButton(muteLabel(), muteAction, buttonX, secondRowY, secondButtonWidth);
 			buttonX += secondButtonWidth + gap;
 			independentVolumeButton = addControlButton(independentVolumeLabel(), independentVolumeAction,
+					buttonX, secondRowY, secondButtonWidth);
+			buttonX += secondButtonWidth + gap;
+			pauseOnDisconnectButton = addControlButton(pauseOnDisconnectLabel(), pauseOnDisconnectAction,
 					buttonX, secondRowY, width - 18 - buttonX);
 		} else {
-			int buttonAreaWidth = width - 36 - gap * 6;
-			int buttonWidth = buttonAreaWidth / 7;
+			int buttonAreaWidth = width - 36 - gap * 7;
+			int buttonWidth = buttonAreaWidth / 8;
 			int buttonX = 18;
 			int buttonY = height - 69;
 			addControlButton(Component.translatable("ui.custom-tunes.previous"), button -> player.previous(),
@@ -127,7 +137,10 @@ public final class MusicPlayerScreen extends Screen {
 			muteButton = addControlButton(muteLabel(), muteAction, buttonX, buttonY, buttonWidth);
 			buttonX += buttonWidth + gap;
 			independentVolumeButton = addControlButton(independentVolumeLabel(), independentVolumeAction,
-					buttonX, buttonY, buttonAreaWidth - buttonWidth * 6);
+					buttonX, buttonY, buttonWidth);
+			buttonX += buttonWidth + gap;
+			pauseOnDisconnectButton = addControlButton(pauseOnDisconnectLabel(), pauseOnDisconnectAction,
+					buttonX, buttonY, buttonAreaWidth - buttonWidth * 7);
 		}
 
 		int sliderY = height - 41;
@@ -308,6 +321,11 @@ public final class MusicPlayerScreen extends Screen {
 	private Component independentVolumeLabel() {
 		return Component.translatable(CustomTunes.PLAYER.config().independentVolume
 				? "ui.custom-tunes.independent_volume_on" : "ui.custom-tunes.independent_volume_off");
+	}
+
+	private Component pauseOnDisconnectLabel() {
+		return Component.translatable(CustomTunes.PLAYER.config().pauseOnDisconnect
+				? "ui.custom-tunes.pause_on_disconnect_on" : "ui.custom-tunes.pause_on_disconnect_off");
 	}
 
 	private static String formatTime(float seconds) {
