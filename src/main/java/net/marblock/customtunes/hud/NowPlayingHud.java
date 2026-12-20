@@ -20,7 +20,7 @@ public final class NowPlayingHud {
 		HudElementRegistry.addLast(CustomTunes.id("now-playing"), NowPlayingHud::extractRenderState);
 	}
 
-	private static void extractRenderState(GuiGraphicsExtractor graphics, net.minecraft.client.DeltaTracker deltaTracker) {
+	private static void extractRenderState(GuiGraphicsExtractor graphics) {
 		Minecraft minecraft = Minecraft.getInstance();
 		PlaybackController player = CustomTunes.PLAYER;
 		if (minecraft.player == null || minecraft.gui.screen() != null || minecraft.gui.hud.isHidden() || player == null) {

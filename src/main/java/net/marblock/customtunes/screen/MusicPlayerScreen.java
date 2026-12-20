@@ -162,20 +162,22 @@ public final class MusicPlayerScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
 		if (volumeSlider != null && !volumeSlider.dragging()) {
 			volumeSlider.syncValue(CustomTunes.PLAYER.config().volume);
 		}
 		if (seekSlider != null && !seekSlider.dragging()) {
 			seekSlider.syncValue(seekValue());
 		}
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
 		graphics.fill(10, 8, width - 10, height - 8, 0xE0101319);
 		graphics.text(font, title, 18, 13, 0xFFFFFFFF);
 		graphics.fill(leftX, 56, leftX + leftWidth, listBottom, 0xB01B2029);
 		graphics.fill(mainX, 56, mainX + mainWidth, listBottom, 0xB01B2029);
 		drawFolders(graphics, mouseX, mouseY);
 		drawTracks(graphics, mouseX, mouseY);
-		super.extractRenderState(graphics, mouseX, mouseY, delta);
+		super.extractRenderState(graphics);
 	}
 
 	@Override
